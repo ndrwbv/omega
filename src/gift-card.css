@@ -1,0 +1,41 @@
+.gc-foil-hit { --foil-x: 0; --foil-y: 0; display: block; width: min(100%, 19rem); justify-self: end; }
+.gc-foil {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  transform: perspective(60rem) rotateX(calc(var(--foil-y) * -13deg)) rotateY(calc(var(--foil-x) * 15deg));
+  transition: transform 120ms ease-out;
+}
+.gc-foil::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: repeating-linear-gradient(123deg, #ffe3a9 0%, #ff86cb 8%, #8baeff 15%, #8effdf 21%, #f1f58c 29%);
+  background-size: 240% 230%;
+  background-position: calc(52% + var(--foil-x) * 90%) calc(50% + var(--foil-y) * 64%);
+  mask-image: radial-gradient(ellipse at calc(49% + var(--foil-x) * 105%) calc(40% + var(--foil-y) * 110%), #000d, #0003 55%, transparent 82%);
+  mix-blend-mode: screen;
+  opacity: .56;
+}
+
+.gc-gift-card {
+  padding: .65rem;
+  border: .29rem solid #d9ff48;
+  border-radius: .4rem;
+  box-shadow: .25rem .4rem 1.6rem #040318a0;
+  background: #fffdfd;
+  color: #231835;
+  display: grid;
+  gap: .5rem;
+}
+
+.gc-gift-card span { font-size: .7rem; letter-spacing: .1em; font-weight: 900; }
+.gc-gift-card img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .125rem; }
+.gc-gift-card p { margin: .1rem .15rem .2rem; font-size: clamp(.83rem, 1.6vw, 1.13rem); line-height: 1.3; font-weight: 800; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gc-foil { transition: none; }
+}
